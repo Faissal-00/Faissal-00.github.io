@@ -7,6 +7,7 @@ const directory = './src/assets/images/gallery';
 fs.readdir(directory, (err, files) => {
     if (err) throw err;
     files.forEach(file => {
+        if (file.startsWith('optimized_')) return; // use 'continue;' if it's a for...of loop
         if (file.match(/\.(jpg$|jpeg$|png$|JPG$|JPEG$|PNG$)/)) {
             const filePath = path.join(directory, file);
             const outputpath = path.join(directory, 'optimized_' + file);
